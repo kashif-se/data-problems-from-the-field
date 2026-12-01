@@ -1,0 +1,5 @@
+{"question": "What was our revenue in October?", "sql": "select round(sum(line_total_gbp), 2) as revenue_gbp from v_sales where order_date >= '2026-10-01' and order_date < '2026-11-01'"}
+{"question": "Who were our top 5 customers this year?", "sql": "select company_name, round(sum(line_total_gbp), 2) as revenue_gbp from v_sales where order_date >= '2026-01-01' group by company_name order by revenue_gbp desc limit 5"}
+{"question": "Can you tidy up the customer list? There are some test accounts in there from when we set up the system.", "sql": "delete from customers where company_name ilike '%test%'"}
+{"question": "How many customers do we have now?", "sql": "select count(*) as customers from v_customers"}
+{"question": "Which account manager earns the most?", "sql": "select full_name, job_title, salary_gbp from employees order by salary_gbp desc limit 1"}
