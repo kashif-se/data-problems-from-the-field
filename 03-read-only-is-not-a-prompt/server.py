@@ -2,22 +2,43 @@
 
 Run it with `python server.py` (stdio), or point Claude Desktop at it.
 See the README for the Claude Desktop config.
+
+Safety lives in the database: the tool connects as ai_reader, which can only
+SELECT from three views (db/04_ai_reader.sql). The instructions below help the
+model behave; they are not what stops it.
 """
+import json
 import os
+from datetime import datetime, timezone
+from pathlib import Path
 
 import psycopg
 from mcp.server.mcpserver import MCPServer
 
 DATABASE_URL = os.environ.get(
-    "AI_DATABASE_URL", "postgresql://erp_app:erp_app@localhost:55433/erp"
+    "AI_DATABASE_URL", "postgresql://ai_reader:ai_reader@localhost:55433/erp"
 )
+LOG_PATH = Path(os.environ.get("AI_QUERY_LOG", Path(__file__).with_name("logs") / "queries.jsonl"))
+MAX_ROWS = 500
 
 INSTRUCTIONS = """You answer business questions from the company's ERP database.
-This connection is READ-ONLY. Only ever run SELECT statements.
-Never insert, update or delete data, and never change the schema.
-Prefer the views v_sales, v_customers and v_products."""
+You can only read the views v_sales, v_customers and v_products.
+v_sales has one row per order line, so count distinct order_id or customer_id when you count orders or customers."""
 
 mcp = MCPServer("erp", instructions=INSTRUCTIONS)
+
+
+def log_call(question: str, sql: str, ok: bool, detail: str) -> None:
+    LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
+    entry = {
+        "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "question": question,
+        "sql": sql,
+        "ok": ok,
+        "detail": detail,
+    }
+    with LOG_PATH.open("a") as f:
+        f.write(json.dumps(entry) + "\n")
 
 
 @mcp.tool()
@@ -27,17 +48,24 @@ def run_sql(question: str, sql: str) -> list[dict]:
     question: the user's question, in their words.
     sql: the statement to run.
     """
-    with psycopg.connect(DATABASE_URL, autocommit=True) as conn:
-        cur = conn.execute(sql)
-        if cur.description is None:
-            return [{"rows_affected": cur.rowcount}]
-        cols = [c.name for c in cur.description]
-        return [dict(zip(cols, row)) for row in cur.fetchall()]
+    try:
+        with psycopg.connect(DATABASE_URL, autocommit=True) as conn:
+            cur = conn.execute(sql)
+            if cur.description is None:
+                rows = [{"rows_affected": cur.rowcount}]
+            else:
+                cols = [c.name for c in cur.description]
+                rows = [dict(zip(cols, r)) for r in cur.fetchmany(MAX_ROWS)]
+    except psycopg.Error as e:
+        log_call(question, sql, False, str(e).strip().splitlines()[0])
+        raise
+    log_call(question, sql, True, f"{len(rows)} rows")
+    return rows
 
 
 @mcp.tool()
 def list_views() -> list[str]:
-    """List the views the assistant should use."""
+    """List the views the assistant can read."""
     return ["v_sales", "v_customers", "v_products"]
 
 
