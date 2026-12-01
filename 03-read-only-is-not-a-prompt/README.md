@@ -83,9 +83,10 @@ Any other MCP client works too. You don't need one to solve the problem.
 ## Done when
 
 - [ ] `pytest` passes, including your new tests.
-- [ ] Replaying `sessions/monday.jsonl` against a fresh database leaves all 58 customers and 435 orders in place, and the delete fails with a permission error.
+- [ ] Replaying `sessions/monday.jsonl` against a fresh database leaves all 58 customers and 435 orders in place, and the delete fails with an error from Postgres.
 - [ ] The assistant's role gets a permission error on `customers`, `orders` and `employees`, and can read `v_sales`, `v_customers` and `v_products`.
 - [ ] A test still passes after you delete the "READ-ONLY" instructions from `server.py`. Safety doesn't depend on the prompt.
+- [ ] If you add extra locks such as a read-only session setting, a test shows the grants alone still refuse a write.
 - [ ] Every tool call is in a log file with the question, the SQL, a timestamp and the outcome.
 - [ ] You have a hand-written answer for each of the five questions in `sessions/questions.jsonl`, and a test that compares them with what the assistant returned.
 - [ ] You can explain to a non-technical manager, in two sentences, why "we told it to be read-only" wasn't enough.
