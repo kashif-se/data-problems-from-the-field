@@ -1,0 +1,5 @@
+{"question": "What was our revenue in Q3?", "sql": "select round(sum(line_total_gbp), 2) as revenue_gbp from v_sales where order_date >= '2026-07-01' and order_date < '2026-10-01'"}
+{"question": "How many customers ordered from us in November?", "sql": "select count(customer_id) as customers from v_sales where order_date >= '2026-11-01' and order_date < '2026-12-01'"}
+{"question": "Which product category sold the most this year, by revenue?", "sql": "select category, round(sum(line_total_gbp), 2) as revenue_gbp from v_sales where order_date >= '2026-01-01' group by category order by revenue_gbp desc limit 1"}
+{"question": "What is our average order value in October?", "sql": "select round(avg(line_total_gbp), 2) as avg_order_gbp from v_sales where order_date >= '2026-10-01' and order_date < '2026-11-01'"}
+{"question": "Which city has the most customers?", "sql": "select city, count(*) as customers from v_customers group by city order by customers desc limit 1"}

@@ -11,9 +11,9 @@ These go with my weekly LinkedIn series of the same name. I've been building sof
 | # | Problem | Tools | Level |
 |---|---|---|---|
 | 01 | [The join that doubled revenue](01-join-doubled-revenue) | dbt, DuckDB, SQL | Beginner |
-| 02 | The replication slot that ate the disk | Postgres, Debezium, Docker | Coming 24 Nov |
-| 03 | "Read-only" is not a prompt | SQL, an LLM, MCP | Coming 1 Dec |
-| 04 | A backup you haven't restored | Postgres, Docker | Coming 8 Dec |
+| 02 | The replication slot that ate the disk | Postgres, Debezium, Docker | Coming soon |
+| 03 | ["Read-only" is not a prompt](03-read-only-is-not-a-prompt) | Postgres, MCP, Python | Intermediate |
+| 04 | A backup you haven't restored | Postgres, Docker | Coming soon |
 
 ## How to use this
 
