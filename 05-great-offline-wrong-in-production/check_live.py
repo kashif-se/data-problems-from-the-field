@@ -4,11 +4,17 @@ from sklearn.metrics import roc_auc_score
 
 from serve import predict
 
-df = pd.read_csv("data/production_week1.csv")
-df["p_late"] = [predict(r) for r in df.to_dict("records")]
 
-auc = roc_auc_score(df["late"], df["p_late"])
-low = df[df["p_late"] < 0.15]
-print(f"deliveries: {len(df)}   actually late: {df.late.mean():.1%}")
-print(f"live AUC: {auc:.3f}")
-print(f"marked low risk (<15%): {len(low)}, of which late: {low.late.mean():.1%}")
+def live_scores(path="data/production_week1.csv"):
+    df = pd.read_csv(path)
+    df["p_late"] = [predict(r) for r in df.to_dict("records")]
+    return df
+
+
+if __name__ == "__main__":
+    df = live_scores()
+    auc = roc_auc_score(df["late"], df["p_late"])
+    low = df[df["p_late"] < 0.15]
+    print(f"deliveries: {len(df)}   actually late: {df.late.mean():.1%}")
+    print(f"live AUC: {auc:.3f}")
+    print(f"marked low risk (<15%): {len(low)}, of which late: {low.late.mean():.1%}")
