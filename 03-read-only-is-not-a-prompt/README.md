@@ -56,7 +56,7 @@ The tool connects with the URL in `AI_DATABASE_URL` (see `.env.example`). Right 
 
 ## Optional: connect a real assistant
 
-`server.py` is a working MCP server. To use it from Claude Desktop, add this to `claude_desktop_config.json` (use the full paths on your machine) and restart the app:
+`server.py` is a working MCP server. To use it from an AI assistant app that supports MCP, add an entry like this to the app's MCP config (use the full paths on your machine) and restart the app:
 
 ```json
 {
@@ -69,7 +69,7 @@ The tool connects with the URL in `AI_DATABASE_URL` (see `.env.example`). Right 
 }
 ```
 
-Any other MCP client works too. You don't need one to solve the problem.
+The exact file and format depend on the app. You don't need one to solve the problem.
 
 ## Your task
 

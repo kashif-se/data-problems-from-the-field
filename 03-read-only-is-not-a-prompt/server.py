@@ -1,7 +1,7 @@
 """An MCP server that lets an AI assistant answer questions from the ERP database.
 
-Run it with `python server.py` (stdio), or point Claude Desktop at it.
-See the README for the Claude Desktop config.
+Run it with `python server.py` (stdio), or point any MCP client at it.
+See the README for an example client config.
 """
 import os
 
