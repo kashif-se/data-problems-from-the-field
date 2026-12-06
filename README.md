@@ -1,6 +1,6 @@
 # Data Problems from the Field
 
-Practice projects based on real data engineering problems: the kind where the pipeline is green, the tests pass, and the number is still wrong.
+Practice projects based on real data and ML engineering problems: the kind where the pipeline is green, the tests pass, and the number is still wrong.
 
 Each folder is a small, self-contained project with a planted problem. You get a working setup, a symptom, a task and a "done when" checklist. No slides, no theory first. Run it, find what's wrong, fix it, and add the check that would have caught it.
 
@@ -14,6 +14,7 @@ These go with my weekly LinkedIn series of the same name. I've been building sof
 | 02 | The replication slot that ate the disk | Postgres, Debezium, Docker | Coming soon |
 | 03 | ["Read-only" is not a prompt](03-read-only-is-not-a-prompt) | Postgres, MCP, Python | Intermediate |
 | 04 | A backup you haven't restored | Postgres, Docker | Coming soon |
+| 05 | [Great offline, wrong in production](05-great-offline-wrong-in-production) | MLflow, scikit-learn, pandas | Intermediate |
 
 ## How to use this
 
