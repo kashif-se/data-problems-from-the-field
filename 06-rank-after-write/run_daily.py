@@ -13,6 +13,7 @@ import job
 
 def main(start="2026-10-01", end="2026-11-10"):
     shutil.rmtree(job.OUT, ignore_errors=True)
+    shutil.rmtree(job.STATE, ignore_errors=True)
     spark = job.spark_session()
     d, last = date.fromisoformat(start), date.fromisoformat(end)
     while d <= last:
