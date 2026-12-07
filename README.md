@@ -15,6 +15,7 @@ These go with my weekly LinkedIn series of the same name. I've been building sof
 | 03 | ["Read-only" is not a prompt](03-read-only-is-not-a-prompt) | Postgres, MCP, Python | Intermediate |
 | 04 | A backup you haven't restored | Postgres, Docker | Coming soon |
 | 05 | [Great offline, wrong in production](05-great-offline-wrong-in-production) | MLflow, scikit-learn, pandas | Intermediate |
+| 06 | [The rank that changed after it was written](06-rank-after-write) | PySpark | Intermediate |
 
 ## How to use this
 
